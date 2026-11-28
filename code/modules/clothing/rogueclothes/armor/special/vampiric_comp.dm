@@ -62,14 +62,11 @@
 
 /datum/component/vampiric_striker/proc/on_successful_strike(mob/living/carbon/human/source, mob/living/target, obj/item/weapon)
 	SIGNAL_HANDLER
-
-	var/datum/component/vampiric_striker/vamp_comp = target.GetComponent(/datum/component/vampiric_striker)
-	// We don't really want gnolls to hit each other to pre-buff.
-	if(vamp_comp)
+	if(source == target)
 		return
 	if(!istype(target, /mob/living/carbon/human))
 		return
-	if(target.stat == DEAD || !target.mind)
+	if(target.stat == DEAD)
 		return
 	current_victim_ref = WEAKREF(target)
 	RegisterSignal(target, COMSIG_MOB_ARMOR_INTEGRITY_DAMAGED, PROC_REF(handle_target_armor_shred))
