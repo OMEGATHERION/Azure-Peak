@@ -1,6 +1,6 @@
 /datum/advclass/gnoll/knight
 	name = "Edifice"
-	tutorial = "An Edifice is a hulk burned by Mount Tarichea's lava, a sapper in Graggar's army. It is an apostle of this truth: Architecture is the art and theory of despair. To build is to know you were born a vagabond. To destroy a home is to rage at a God-given indignity."
+	tutorial = "An edifice is a hulk burned by Mount Tarichea's lava, a sapper in Graggar's army. It is an apostle of this truth: Architecture is the art and theory of despair. To build is to know you were born a vagabond. To destroy a home is to rage at a God-given indignity."
 	allowed_sexes = list(MALE, FEMALE)
 
 	outfit = /datum/outfit/job/roguetown/gnoll/knight
@@ -26,8 +26,8 @@
 		/datum/skill/craft/crafting = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/labor/lumberjacking = SKILL_LEVEL_EXPERT,
 		/datum/skill/labor/mining = SKILL_LEVEL_EXPERT,
-		/datum/skill/craft/carpentry = SKILL_EXP_JOURNEYMAN,
-		/datum/skill/craft/masonry = SKILL_EXP_EXPERT,
+		/datum/skill/craft/carpentry = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/craft/masonry = SKILL_LEVEL_EXPERT,
 		/datum/skill/misc/hunting = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/labor/butchering = SKILL_LEVEL_APPRENTICE,
 		/datum/skill/craft/cooking = SKILL_LEVEL_NOVICE,
@@ -44,7 +44,6 @@
 	if(H.mind)
 		H.set_species(/datum/species/gnoll)
 		H.skin_armor = new vamp_armor_type(H)
-		H.weather_immunities = "lava"
 		H.AddSpell(new /obj/effect/proc_holder/spell/self/claws/gnoll/edifice)
 		H.AddComponent(/datum/component/vampiric_striker, shard_threshold, shard_repair_value, max_fury_stacks)
 		neck = /obj/item/storage/belt/rogue/pouch/healing
